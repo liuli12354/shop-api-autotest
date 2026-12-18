@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/
+allure-results/
+allure-report/
+report.html
+mock_shop/shop.db

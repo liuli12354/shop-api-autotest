@@ -1,0 +1,4 @@
+base_url: "http://127.0.0.1:8000"
+timeout: 5
+max_retries: 2
+db_path: "mock_shop/shop.db"

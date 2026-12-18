@@ -1,0 +1,71 @@
+list_cases:
+  - id: "list_default"
+    params: {}
+    expect_status: 200
+    expect_total: 4
+    expect_len: 4
+
+  - id: "list_page1_size2"
+    params: {page: 1, size: 2}
+    expect_status: 200
+    expect_total: 4
+    expect_len: 2
+
+  - id: "list_page2_size2"
+    params: {page: 2, size: 2}
+    expect_status: 200
+    expect_total: 4
+    expect_len: 2
+
+  - id: "list_page_out_of_range"
+    params: {page: 5, size: 10}
+    expect_status: 200
+    expect_total: 4
+    expect_len: 0
+
+  - id: "list_keyword_hit"
+    params: {keyword: "键盘"}
+    expect_status: 200
+    expect_total: 1
+    expect_len: 1
+
+  - id: "list_keyword_miss"
+    params: {keyword: "笔记本电脑"}
+    expect_status: 200
+    expect_total: 0
+    expect_len: 0
+
+  - id: "list_page_zero_invalid"
+    params: {page: 0}
+    expect_status: 422
+
+  - id: "list_size_zero_invalid"
+    params: {size: 0}
+    expect_status: 422
+
+  - id: "list_size_over_limit"
+    params: {size: 51}
+    expect_status: 422
+
+  - id: "list_page_non_int"
+    params: {page: "abc"}
+    expect_status: 422
+
+detail_cases:
+  - id: "detail_normal_product"
+    product_id: 1
+    expect_status: 200
+    expect_name: "机械键盘"
+
+  - id: "detail_zero_stock_product"
+    product_id: 3
+    expect_status: 200
+    expect_name: "显示器支架"
+
+  - id: "detail_not_found"
+    product_id: 999
+    expect_status: 404
+
+  - id: "detail_invalid_id_type"
+    product_id: "invalid"
+    expect_status: 422

@@ -1,0 +1,59 @@
+- id: "login_zhangsan_ok"
+  payload: {username: "zhangsan", password: "123456"}
+  expect_status: 200
+  expect_token: true
+
+- id: "login_lisi_ok"
+  payload: {username: "lisi", password: "abcdef"}
+  expect_status: 200
+  expect_token: true
+
+- id: "login_with_spaces_trimmed"
+  payload: {username: "  zhangsan  ", password: "123456"}
+  expect_status: 200
+  expect_token: true
+
+- id: "login_wrong_password"
+  payload: {username: "zhangsan", password: "wrong"}
+  expect_status: 401
+  expect_token: false
+
+- id: "login_user_not_found"
+  payload: {username: "wangwu", password: "123456"}
+  expect_status: 401
+  expect_token: false
+
+- id: "login_empty_username"
+  payload: {username: "", password: "123456"}
+  expect_status: 400
+  expect_token: false
+
+- id: "login_blank_username"
+  payload: {username: "   ", password: "123456"}
+  expect_status: 400
+  expect_token: false
+
+- id: "login_empty_password"
+  payload: {username: "zhangsan", password: ""}
+  expect_status: 400
+  expect_token: false
+
+- id: "login_username_too_long"
+  payload: {username: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", password: "123456"}
+  expect_status: 400
+  expect_token: false
+
+- id: "login_sql_injection_payload"
+  payload: {username: "zhangsan' OR '1'='1", password: "any"}
+  expect_status: 401
+  expect_token: false
+
+- id: "login_missing_password_field"
+  payload: {username: "zhangsan"}
+  expect_status: 422
+  expect_token: false
+
+- id: "login_missing_username_field"
+  payload: {password: "123456"}
+  expect_status: 422
+  expect_token: false

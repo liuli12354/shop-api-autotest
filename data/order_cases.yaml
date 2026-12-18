@@ -1,0 +1,100 @@
+- id: "order_normal_buy_1"
+  payload: {product_id: 1, quantity: 1}
+  check_product_id: 1
+  expect_status: 200
+  expect_stock_delta: -1
+  expect_total_price: 299.0
+
+- id: "order_normal_buy_3"
+  payload: {product_id: 1, quantity: 3}
+  check_product_id: 1
+  expect_status: 200
+  expect_stock_delta: -3
+  expect_total_price: 897.0
+
+- id: "order_buy_all_stock"
+  payload: {product_id: 1, quantity: 10}
+  check_product_id: 1
+  expect_status: 200
+  expect_stock_delta: -10
+  expect_total_price: 2990.0
+
+- id: "order_exact_last_item"
+  payload: {product_id: 2, quantity: 1}
+  check_product_id: 2
+  expect_status: 200
+  expect_stock_delta: -1
+  expect_total_price: 129.5
+
+- id: "order_exceed_stock"
+  payload: {product_id: 2, quantity: 2}
+  check_product_id: 2
+  expect_status: 400
+  expect_stock_delta: 0
+
+- id: "order_out_of_stock_product"
+  payload: {product_id: 3, quantity: 1}
+  check_product_id: 3
+  expect_status: 400
+  expect_stock_delta: 0
+
+- id: "order_dock_buy_3"
+  payload: {product_id: 4, quantity: 3}
+  check_product_id: 4
+  expect_status: 200
+  expect_stock_delta: -3
+  expect_total_price: 477.0
+
+- id: "order_dock_exceed_stock"
+  payload: {product_id: 4, quantity: 6}
+  check_product_id: 4
+  expect_status: 400
+  expect_stock_delta: 0
+
+- id: "order_product_not_found"
+  payload: {product_id: 999, quantity: 1}
+  check_product_id: 1
+  expect_status: 404
+  expect_stock_delta: 0
+
+- id: "order_negative_product_id"
+  payload: {product_id: -1, quantity: 1}
+  check_product_id: 1
+  expect_status: 404
+  expect_stock_delta: 0
+
+- id: "order_quantity_zero"
+  payload: {product_id: 1, quantity: 0}
+  check_product_id: 1
+  expect_status: 422
+  expect_stock_delta: 0
+
+- id: "order_quantity_negative"
+  payload: {product_id: 1, quantity: -2}
+  check_product_id: 1
+  expect_status: 422
+  expect_stock_delta: 0
+
+- id: "order_quantity_over_999"
+  payload: {product_id: 1, quantity: 1000}
+  check_product_id: 1
+  expect_status: 422
+  expect_stock_delta: 0
+
+- id: "order_quantity_string"
+  payload: {product_id: 1, quantity: "two"}
+  check_product_id: 1
+  expect_status: 422
+  expect_stock_delta: 0
+
+- id: "order_missing_product_id"
+  payload: {quantity: 1}
+  check_product_id: 1
+  expect_status: 422
+  expect_stock_delta: 0
+
+- id: "order_missing_quantity"
+  payload: {product_id: 1}
+  check_product_id: 1
+  expect_status: 422
+  expect_stock_delta: 0
